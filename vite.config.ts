@@ -1,7 +1,5 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { viteSingleFile } from 'vite-plugin-singlefile'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
@@ -12,15 +10,9 @@ const walkthroughVersion = createHash('sha256')
   .digest('hex')
   .slice(0, 10)
 
-export default defineConfig(({ mode }) => {
-  const single = mode === 'single'
-  return {
-    base: './',
-    define: { __WALKTHROUGH_VERSION__: JSON.stringify(walkthroughVersion) },
-    plugins: [react(), tailwindcss(), ...(single ? [viteSingleFile()] : [])],
-    build: single
-      ? { outDir: 'dist-single', assetsInlineLimit: 100_000_000, emptyOutDir: true }
-      : { outDir: 'dist', emptyOutDir: true },
-    test: { include: ['tests/unit/**/*.test.ts'] },
-  }
+export default defineConfig({
+  base: './',
+  define: { __WALKTHROUGH_VERSION__: JSON.stringify(walkthroughVersion) },
+  plugins: [react()],
+  build: { outDir: 'dist', emptyOutDir: true },
 })

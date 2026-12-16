@@ -1,7 +1,7 @@
 node_modules/
 dist/
-dist-single/
-# raw course inputs and extraction artifacts stay local (regenerate with npm run ingest)
+tsconfig.tsbuildinfo
+# course materials stay local; never commit them to this public repo
 inputs/
 work/
 Canvas Course/
@@ -11,5 +11,3 @@ Canvas Course/
 *.pdf
 ~$*
 .DS_Store
-test-results/
-playwright-report/

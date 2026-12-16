@@ -5,9 +5,9 @@ declare const __WALKTHROUGH_VERSION__: string
 
 /**
  * The site shows the full-course walkthrough page (public/401/midterm-walkthrough.html,
- * Sessions 1 to 27; the file keeps its original name), filling the window. The older 401 modules stay in the repo but are not routed.
+ * Sessions 1 to 27; the file keeps its original name), filling the window.
  */
-export default function App401() {
+export default function App() {
   useEffect(() => {
     document.title = 'STRAT 401 · Course Walkthrough'
   }, [])
